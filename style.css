@@ -1,0 +1,268 @@
+/* ==========================================
+   REGLAGES GENERAUX
+========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  /* 👇 MODIFIE ICI : couleur du ciel de nuit */
+  background: #0a0a2e;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+/* 👇 NE PAS TOUCHER : position étoiles / neige */
+#etoiles, #neige {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+#etoiles { z-index: 1; }
+#neige { z-index: 2; }
+
+.contenu {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ==========================================
+   SAPIN
+========================================== */
+.sapin {
+  /* 👇 MODIFIE ICI : taille du sapin */
+  font-size: 70px;
+  animation: flotter 3s ease-in-out infinite;
+}
+
+/* ==========================================
+   GROS TITRE
+========================================== */
+h1 {
+  /* 👇 MODIFIE ICI : taille du titre */
+  font-size: 60px;
+  /* 👇 MODIFIE ICI : couleur du texte */
+  color: #fff;
+  /* 👇 MODIFIE ICI : couleur de la lueur */
+  text-shadow: 0 0 20px #ffd700, 0 0 40px #ff0000, 0 0 60px #ffd700;
+  animation: apparaitre 2s ease forwards, briller 2s ease-in-out infinite 2s;
+  line-height: 1.1;
+}
+
+/* ==========================================
+   PHOTO AVEC CADRE FLEURI
+========================================== */
+.cadre-photo {
+  margin: 18px auto;
+  /* 👇 MODIFIE ICI : largeur du cadre. 260 = moyen, 320 = grand */
+  width: 260px;
+  padding: 12px;
+  /* 👇 MODIFIE ICI : couleur du cadre, blanc par défaut */
+  background: #fff;
+  border-radius: 25px; /* 👇 25px = arrondi, 50% = rond */
+  /* 👇 MODIFIE ICI : couleur de la bordure, rose par défaut */
+  border: 4px solid #ff4d6d;
+  /* 👇 Ombre brillante autour */
+  box-shadow: 0 0 25px #ff4d6d, 0 0 45px #ffd700;
+}
+
+.cadre-photo img {
+  width: 100%;
+  /* 👇 MODIFIE ICI : hauteur de la photo */
+  height: 280px;
+  /* 👇 Ne pas toucher : pour ne pas déformer la photo */
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+/* Fleurs en haut et en bas */
+.fleurs-haut, .fleurs-bas {
+  /* 👇 MODIFIE ICI : taille des fleurs */
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   PETITE PHRASE
+========================================== */
+.sous-titre {
+  /* 👇 MODIFIE ICI : couleur + taille */
+  color: #ffd700;
+  font-size: 20px;
+  margin-top: 12px;
+  animation: apparaitre 2s ease 0.8s forwards;
+  opacity: 0;
+}
+
+/* ==========================================
+   GUIRLANDE
+========================================== */
+.guirlande {
+  font-size: 26px;
+  margin-top: 15px;
+  animation: clignoter 1.2s infinite;
+}
+
+/* ==========================================
+   ANIMATIONS - Ne pas toucher si tu débutes
+========================================== */
+@keyframes apparaitre {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes briller {
+  0%, 100% { text-shadow: 0 0 20px #ffd700, 0 0 40px #ff0000; }
+  50% { text-shadow: 0 0 30px #fff, 0 0 60px #ffd700; }
+}
+
+@keyframes flotter {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes clignoter {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ==========================================
+   SUR TELEPHONE
+========================================== */
+@media (max-width: 600px) {
+  h1 { font-size: 42px; }
+  .sapin { font-size: 55px; }
+  .cadre-photo { width: 130px; }
+  .cadre-photo img { height: 130px; }
+}
+.ssc{
+  font: size 55px;
+}
+.zone-photo-poeme {
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* 👇 Pour que les 2 poèmes aient la même hauteur que la photo */
+  gap: 25px;
+  margin: 18px auto;
+  width: 100%;
+}
+
+.poeme {
+  /* 👇 NE PAS METTRE DE width FIXE : c'est ça qui bloquait */
+  flex: 1; /* 👇 Prend toute la place qui reste à gauche et à droite */
+  min-width: 150px; /* 👇 MODIFIE ICI : largeur minimum. Si le texte est très court, il ne sera pas plus petit que ça */
+  max-width: 320px; /* 👇 MODIFIE ICI : largeur maximum. Si le texte est très long, il ne dépassera pas ça */
+  height: auto; /* 👇 La hauteur s'adapte toute seule au texte */
+  background: rgba(255,255,255,0.12);
+  border: 3px solid rgba(255,215,0,0.5);
+  border-radius: 18px;
+  padding: 15px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.6;
+  font-style: italic;
+  /* 👇 Pour centrer le texte verticalement si un poème est plus court que l'autre */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.poeme p {
+  margin: 0;
+  /* 👇 Pour que les longues lignes passent à la ligne toutes seules */
+  word-wrap: break-word;
+  white-space: normal;
+}
+.cadre-photo { flex-shrink: 0; }
+/* ==========================================
+   PAGE D'ACCUEIL : BOITE DU CODE
+========================================== */
+.boite-code {
+  margin: 25px auto;
+  width: 100%;
+  max-width: 350px; /* 👇 MODIFIE ICI : largeur de la boite */
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,215,0,0.5);
+  border-radius: 20px;
+  padding: 25px 20px;
+  box-shadow: 0 0 25px rgba(255,215,0,0.3);
+}
+
+/* La case où on tape le code */
+.boite-code input {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  text-align: center;
+  border: 2px solid #ffd700; /* 👇 Couleur bordure dorée */
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: #333;
+  letter-spacing: 3px; /* 👇 Espace entre les chiffres */
+}
+
+/* Le bouton */
+.boite-code button {
+  margin-top: 15px;
+  padding: 13px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  background: #ff4d6d; /* 👇 MODIFIE ICI : couleur du bouton */
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ff4d6d;
+}
+
+/* Quand on passe la souris sur le bouton */
+.boite-code button:hover {
+  background: #e63e5e;
+  transform: scale(1.05);
+}
+
+/* Message d'erreur : caché au début */
+.erreur-cache {
+  display: none;
+}
+
+/* Message d'erreur : visible quand code faux */
+.erreur-visible {
+  display: block;
+  color: #ff6b6b;
+  margin-top: 15px;
+  font-weight: bold;
+  animation: clignoter 1s infinite;
+}
+
+.petit-texte {
+  color: #fff;
+  opacity: 0.8;
+  margin-top: 10px;
+  font-size: 16px;
+}
+/* FEU AUTOUR DU CADRE - NE TOUCHE A RIEN D'AUTRE */
+.cadre-photo {
+  position: relative;
+  #feu-artifice {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: calc(100% + 30px);
+  height: calc(100% + 30px);
+  pointer-events: none;
+  z-index: 10;
+  background: transparent;
+}
+}
+

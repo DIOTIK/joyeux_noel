@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 👇 MODIFIE ICI : titre de l'onglet -->
+<title>Bienvenue 🎄</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 👇 NE PAS TOUCHER : étoiles + neige comme avant -->
+<canvas id="etoiles"></canvas>
+<canvas id="neige"></canvas>
+
+<div class="contenu">
+
+  <!-- 👇 DECORATION HAUT : comme avant -->
+  <div class="sapin">🎄</div>
+
+  <!-- 👇 MODIFIE ICI : la phrase d'accueil -->
+  <h1>Bienvenue</h1>
+  <p class="sous-titre">✨ Entre le code secret pour continuer ✨</p>
+
+  <!-- ========================================== -->
+  <!-- BOITE DU CODE SECRET -->
+  <!-- ========================================== -->
+  <div class="boite-code">
+    <!-- 👇 MODIFIE ICI : le texte dans la case -->
+    <input type="password" id="code" placeholder="Entre ton code ici..." autocomplete="off">
+    <br>
+    <button onclick="verifierCode()">Ouvrir 🎁</button>
+    <!-- 👇 Message si le code est faux, caché au début -->
+    <p id="erreur" class="erreur-cache">❌ Mauvais code, réessaie...</p>
+  </div>
+
+  <!-- 👇 DECORATION BAS : comme avant -->
+  <div class="guirlande">🔴 🟢 🟡 🔴 🟢 🟡 🔴 🟢 🟡</div>
+  <p class="petit-texte">🎅 Joyeux Noël 🎅</p>
+
+</div>
+
+<script src="neige.js"></script>
+
+<script>
+// ==========================================
+// 👇 MODIFIE ICI : TES 3 CODES + TES 3 PAGES
+// ==========================================
+function verifierCode() {
+  // 👇 Récupère ce que la personne a tapé, sans espaces
+  let codeTape = document.getElementById('code').value.trim();
+
+  // 👇 CODE 1 -> PAGE 1
+  // Change "1111" par ton vrai code 1
+  // Change "page1.html" si ta page s'appelle autrement
+  if (codeTape === "1111") {
+    window.location.href = "auri.html";
+  }
+  // 👇 CODE 2 -> PAGE 2
+  // Change "2222" par ton vrai code 2
+  else if (codeTape === "2222") {
+    window.location.href = "neli.html";
+  }
+  // 👇 CODE 3 -> PAGE 3
+  // Change "3333" par ton vrai code 3
+  else if (codeTape === "3333") {
+    window.location.href = "noel.html";
+  }
+  // 👇 SI LE CODE EST FAUX
+  else {
+    document.getElementById('erreur').classList.remove('erreur-cache');
+    document.getElementById('erreur').classList.add('erreur-visible');
+    // 👇 Efface la case pour retaper
+    document.getElementById('code').value = "";
+  }
+}
+
+// 👇 BONUS : permet d'appuyer sur Entrée au lieu de cliquer
+document.getElementById('code').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    verifierCode();
+  }
+});
+</script>
+
+</body>
+</html>
